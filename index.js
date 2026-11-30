@@ -8,9 +8,15 @@ myBtn.addEventListener('click', () => {
 })
 function addExpense() {
     const expenseName = expense.value;
+    const expenseAmount = Number(number.value);
     const category = document.querySelector('input[name="category"]:checked');
-    if (expense.value === '') {
-         message.textContent=`Expense cannot be empty`
-         return;
+    if (expense.value === '' || number.value === '') {
+        message.textContent = `Expense cannot be empty`
+        return;
     }
+    else if (number.value <= 0) {
+        message.textContent = `The price cannot be zero or negative`
+        return
+    }
+    
 }
