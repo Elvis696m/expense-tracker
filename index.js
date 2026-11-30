@@ -6,12 +6,14 @@ const message = document.querySelector('#message');
 myBtn.addEventListener('click', () => {
     addExpense();
 })
+
+let expenses = [];
 function addExpense() {
     const expenseName = expense.value;
     const expenseAmount = Number(number.value);
     const category = document.querySelector('input[name="category"]:checked');
     if (expense.value === '' || number.value === '') {
-        message.textContent = `Expense cannot be empty`
+        message.textContent = `Expense or amount cannot be empty`
         return;
     }
     else if (number.value <= 0) {
@@ -19,7 +21,14 @@ function addExpense() {
         return
     }
     if (category === null) {
-    message.textContent = 'Please select an expense type';
-    return;
-}
+        message.textContent = 'Please select an expense type';
+        return;
+    }
+    const expenseItem = {
+        name: expenseName,
+        amount: expenseAmount,
+        category: category.value
+    }
+    expenses.push(expenseItem);
+    message.textContent = `${expenseName}, the amount was ksh ${expenseAmount}, expense type: ${category.value}`
 }
