@@ -5,6 +5,7 @@ const message = document.querySelector('#message');
 
 myBtn.addEventListener('click', () => {
     addExpense();
+    displayExpenses();
 })
 
 let expenses = [];
@@ -30,5 +31,13 @@ function addExpense() {
         category: category.value
     }
     expenses.push(expenseItem);
-    message.textContent = `${expenseName}, the amount was ksh ${expenseAmount}, expense type: ${category.value}`
+}
+function displayExpenses() {
+    message.textContent = '';
+    expenses.forEach((expenseItem) => {
+        message.textContent += `
+    Expense: ${expenseItem.name}, Amount: Ksh ${expenseItem.amount}, Category: ${expenseItem.category}
+`;
+
+    })
 }
