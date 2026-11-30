@@ -1,0 +1,12 @@
+#myBtn{
+    background-color: lightgreen;
+}
+body{
+    background-color: black;
+    color: aqua;
+    font-family: 'Courier New', Courier, monospace;
+}
+#myBtn:hover{
+    background-color: aqua;
+    cursor: pointer;
+}
