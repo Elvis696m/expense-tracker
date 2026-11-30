@@ -18,5 +18,8 @@ function addExpense() {
         message.textContent = `The price cannot be zero or negative`
         return
     }
-    
+    if (category === null) {
+    message.textContent = 'Please select an expense type';
+    return;
+}
 }
