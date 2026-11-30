@@ -1,0 +1,16 @@
+const myBtn = document.querySelector('#myBtn');
+const expense = document.querySelector('#expense');
+const number = document.querySelector('#number');
+const message = document.querySelector('#message');
+
+myBtn.addEventListener('click', () => {
+    addExpense();
+})
+function addExpense() {
+    const expenseName = expense.value;
+    const category = document.querySelector('input[name="category"]:checked');
+    if (expense.value === '') {
+         message.textContent=`Expense cannot be empty`
+         return;
+    }
+}
